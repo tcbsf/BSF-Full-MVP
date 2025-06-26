@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { useFormStatus } from "react-dom";
 import { DollarSign, Loader2 } from "lucide-react";
 
@@ -64,6 +64,19 @@ export default function SignUpForm() {
       phone: "",
     },
   });
+
+  useEffect(() => {
+    if (formState?.errors) {
+      const errors = formState.errors;
+      for (const key in errors) {
+        const field = key as keyof SignUpInput;
+        const message = errors[field];
+        if (message) {
+            form.setError(field, { type: 'server', message });
+        }
+      }
+    }
+  }, [formState, form]);
 
   return (
     <Form {...form}>
@@ -262,7 +275,7 @@ export default function SignUpForm() {
           )}
         />
 
-        {formState?.message && !formState.errors && (
+        {formState?.message && formState.errors && (
           <Alert variant="destructive">
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>{formState.message}</AlertDescription>
