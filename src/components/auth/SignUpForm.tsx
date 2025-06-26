@@ -285,7 +285,8 @@ export default function SignUpForm() {
                     placeholder="50000"
                     className="pl-8"
                     {...field}
-                    onChange={(e) => field.onChange(e.target.valueAsNumber || undefined)}
+                    value={field.value ?? ''}
+                    onChange={(e) => field.onChange(e.target.value === '' ? undefined : e.target.valueAsNumber)}
                   />
                 </div>
               </FormControl>
