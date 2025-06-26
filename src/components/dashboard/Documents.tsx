@@ -19,26 +19,26 @@ import { Badge } from "../ui/badge";
 
 const mockDocuments = [
   {
-    name: "Q1 2024 Estimated Tax Payment",
-    date: "2024-04-15",
+    name: "Q1 2025 Estimated Tax Payment",
+    date: "2025-04-15",
     type: "IRS Form 1040-ES",
     status: "Paid",
   },
   {
-    name: "Q2 2024 Estimated Tax Payment",
-    date: "2024-06-17",
+    name: "Q2 2025 Estimated Tax Payment",
+    date: "2025-06-17",
     type: "IRS Form 1040-ES",
     status: "Paid",
   },
   {
-    name: "Q3 2024 Estimated Tax Payment",
-    date: "2024-09-16",
+    name: "Q3 2025 Estimated Tax Payment",
+    date: "2025-09-16",
     type: "IRS Form 1040-ES",
     status: "Upcoming",
   },
   {
-    name: "Monthly Savings - August 2024",
-    date: "2024-08-01",
+    name: "Monthly Savings - August 2025",
+    date: "2025-08-01",
     type: "Transaction Record",
     status: "Completed",
   },
