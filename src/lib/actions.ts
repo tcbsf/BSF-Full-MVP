@@ -1,4 +1,4 @@
-"use server";
+'use server';
 
 import { z } from "zod";
 import { SignUpSchema, type SignUpInput } from "./schemas";
@@ -57,7 +57,7 @@ export async function registerAndEstimate(
   } catch (e: any) {
     // This is a special error thrown by Next.js's redirect function.
     // We must re-throw it to allow the redirect to happen.
-    if (e.digest === 'NEXT_REDIRECT') {
+    if (e.digest?.startsWith('NEXT_REDIRECT')) {
       throw e;
     }
 
