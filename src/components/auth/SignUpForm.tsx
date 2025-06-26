@@ -1,9 +1,9 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActionState, useEffect } from "react";
-import { useFormStatus } from "react-dom";
 import { DollarSign, Loader2 } from "lucide-react";
 
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
@@ -18,6 +18,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
+  useFormContext,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import {
@@ -29,17 +30,6 @@ import {
 } from "@/components/ui/select";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "../ui/textarea";
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-
-  return (
-    <Button type="submit" disabled={pending} size="lg">
-      {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-      Register
-    </Button>
-  );
-}
 
 export default function SignUpForm() {
   const [formState, formAction] = useActionState(registerAndEstimate, {
@@ -78,9 +68,20 @@ export default function SignUpForm() {
     }
   }, [formState, form]);
 
+  const processForm = async (data: SignUpInput) => {
+    const formData = new FormData();
+    for (const key of Object.keys(data) as Array<keyof SignUpInput>) {
+        const value = data[key];
+        if (value !== undefined && value !== null) {
+            formData.append(key, String(value));
+        }
+    }
+    formAction(formData);
+  }
+
   return (
     <Form {...form}>
-      <form action={formAction} className="space-y-4">
+      <form onSubmit={form.handleSubmit(processForm)} className="space-y-4">
         <FormField
           control={form.control}
           name="name"
@@ -125,7 +126,7 @@ export default function SignUpForm() {
             name="state"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="State" />
@@ -214,7 +215,7 @@ export default function SignUpForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Year</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue placeholder="Select your academic year" />
@@ -283,7 +284,10 @@ export default function SignUpForm() {
         )}
 
         <div className="flex justify-center pt-2">
-          <SubmitButton />
+          <Button type="submit" disabled={form.formState.isSubmitting} size="lg">
+            {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            Register
+          </Button>
         </div>
       </form>
     </Form>
