@@ -3,6 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { DollarSign, Loader2 } from "lucide-react";
 
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
@@ -29,6 +30,17 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "../ui/textarea";
 
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button type="submit" disabled={pending} size="lg">
+      {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+      Register
+    </Button>
+  );
+}
+
 export default function SignUpForm() {
   const [formState, formAction] = useActionState(registerAndEstimate, {
     message: "",
@@ -52,8 +64,6 @@ export default function SignUpForm() {
       phone: "",
     },
   });
-
-  const { formState: { isSubmitting } } = form;
 
   return (
     <Form {...form}>
@@ -260,10 +270,7 @@ export default function SignUpForm() {
         )}
 
         <div className="flex justify-center pt-2">
-          <Button type="submit" disabled={isSubmitting} size="lg">
-            {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Register
-          </Button>
+          <SubmitButton />
         </div>
       </form>
     </Form>
