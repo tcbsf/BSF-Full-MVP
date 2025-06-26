@@ -9,7 +9,7 @@ export const SignUpSchema = z.object({
   ssn: z.string().regex(/^\d{3}-\d{2}-\d{4}$/, { message: "Please enter a valid SSN (XXX-XX-XXXX)." }),
   school: z.string().min(3, { message: "Please enter your school name." }),
   sport: z.string().min(2, { message: "Please enter your sport." }),
-  position: z.string().min(2, { message: "Please enter your position." }),
+  position: z.string().optional(),
   year: z.string({ required_error: "Please select your academic year." }),
   nilCompensation: z.coerce.number({ required_error: "NIL compensation is required." }).positive({ message: "Compensation must be a positive number." }),
   email: z.string().email({ message: "Please enter a valid email." }).refine(email => email.endsWith('.edu'), {

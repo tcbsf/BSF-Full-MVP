@@ -1,21 +1,25 @@
 import SignUpForm from "@/components/auth/SignUpForm";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Logo from "@/components/Logo";
 
 export default function RegisterPage() {
   return (
-    <div className="container py-12 md:py-24">
-      <div className="mx-auto max-w-2xl">
-        <Card className="shadow-2xl">
-          <CardHeader className="text-center">
-            <CardTitle className="text-3xl font-headline">Get Started with Boxscore Financial</CardTitle>
-            <CardDescription className="font-body">
-              Let's get you set up. Just a few details and we'll estimate your taxes.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <SignUpForm />
-          </CardContent>
-        </Card>
+    <div className="container py-12 md:py-16">
+      <div className="mx-auto max-w-2xl flex flex-col items-center text-center gap-8">
+        <Logo />
+        <Tabs defaultValue="info" className="w-full">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="info">Info</TabsTrigger>
+            <TabsTrigger value="pay" disabled>Pay The Man</TabsTrigger>
+            <TabsTrigger value="live" disabled>Live Large</TabsTrigger>
+            <TabsTrigger value="savings" disabled>Savings & Investment</TabsTrigger>
+          </TabsList>
+          <TabsContent value="info">
+            <div className="mt-8 text-left">
+              <SignUpForm />
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
