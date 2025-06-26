@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { DollarSign, Loader2 } from "lucide-react";
 
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
@@ -30,7 +30,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "../ui/textarea";
 
 export default function SignUpForm() {
-  const [formState, formAction] = useFormState(registerAndEstimate, {
+  const [formState, formAction] = useActionState(registerAndEstimate, {
     message: "",
   });
 
