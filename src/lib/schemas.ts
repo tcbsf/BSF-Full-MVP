@@ -16,19 +16,6 @@ export const SignUpSchema = z.object({
     message: "Please use a school-issued .edu email address.",
   }),
   phone: z.string().regex(/^\(?(\d{3})\)?[- ]?(\d{3})[- ]?(\d{4})$/, { message: "Please enter a valid phone number." }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
-  confirmPassword: z.string(),
-}).refine(data => data.password === data.confirmPassword, {
-    message: "Passwords do not match.",
-    path: ["confirmPassword"],
 });
 
 export type SignUpInput = z.infer<typeof SignUpSchema>;
-
-
-export const LoginSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email." }),
-  password: z.string().min(1, { message: "Password is required." }),
-});
-
-export type LoginInput = z.infer<typeof LoginSchema>;

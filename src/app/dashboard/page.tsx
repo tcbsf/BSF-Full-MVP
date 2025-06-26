@@ -1,23 +1,20 @@
 "use client";
 
-import { Suspense, useEffect } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import TaxSummary from '@/components/dashboard/TaxSummary';
 import PaymentPlan from '@/components/dashboard/PaymentPlan';
 import Documents from '@/components/dashboard/Documents';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useAuth } from '@/components/auth/AuthProvider';
 
 function DashboardContent() {
   const searchParams = useSearchParams();
-  const { user } = useAuth();
 
   const federalTax = parseFloat(searchParams.get('federalTax') || '0');
   const stateTax = parseFloat(searchParams.get('stateTax') || '0');
-  const effectiveRate = parseFloat(search_params.get('effectiveRate') || '0');
-  const monthlyPayment = parseFloat(search_params.get('monthlyPayment') || '0');
-  // Use user's display name if available, otherwise fallback to query param or 'Athlete'
-  const name = user?.displayName?.split(' ')[0] || searchParams.get('name') || 'Athlete';
+  const effectiveRate = parseFloat(searchParams.get('effectiveRate') || '0');
+  const monthlyPayment = parseFloat(searchParams.get('monthlyPayment') || '0');
+  const name = searchParams.get('name') || 'Athlete';
   const nilCompensation = (federalTax + stateTax) / (effectiveRate / 100) || 0;
 
   const hasTaxData = federalTax > 0 || stateTax > 0;
@@ -77,19 +74,6 @@ function DashboardSkeleton() {
 }
 
 export default function DashboardPage() {
-    const { user, loading } = useAuth();
-    const router = useRouter();
-
-    useEffect(() => {
-        if (!loading && !user) {
-            router.push('/login');
-        }
-    }, [user, loading, router]);
-
-    if (loading || !user) {
-        return <DashboardSkeleton />;
-    }
-
   return (
     <Suspense fallback={<DashboardSkeleton />}>
       <DashboardContent />

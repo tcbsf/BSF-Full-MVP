@@ -3,13 +3,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useTransition } from "react";
-import { DollarSign, Eye, EyeOff, Loader2, Terminal } from "lucide-react";
+import { DollarSign, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
 import { getTaxEstimation } from "@/lib/actions";
-import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import { usStates, academicYears } from "@/lib/constants";
 
 import { Button } from "@/components/ui/button";
@@ -36,7 +34,7 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
     <Button type="submit" disabled={isPending} size="lg">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-      Create Account
+      Calculate & Continue
     </Button>
   );
 }
@@ -45,8 +43,6 @@ export default function SignUpForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const form = useForm<SignUpInput>({
     resolver: zodResolver(SignUpSchema),
@@ -64,8 +60,6 @@ export default function SignUpForm() {
       nilCompensation: undefined,
       email: "",
       phone: "",
-      password: "",
-      confirmPassword: "",
     },
   });
 
@@ -73,19 +67,6 @@ export default function SignUpForm() {
     setError(null);
     startTransition(async () => {
       try {
-        // 1. Create user in Firebase Auth
-        const userCredential = await createUserWithEmailAndPassword(
-          auth,
-          data.email,
-          data.password
-        );
-        
-        // 2. Update user profile with name
-        await updateProfile(userCredential.user, {
-            displayName: data.name
-        });
-
-        // 3. Get tax estimation
         const stateFullName = usStates.find(s => s.value === data.state)?.label || data.state;
         const estimationResult = await getTaxEstimation({
           nilCompensation: data.nilCompensation,
@@ -97,11 +78,11 @@ export default function SignUpForm() {
             return;
         }
 
-        // 4. Redirect to dashboard with data
         const totalTax = estimationResult.federalTaxEstimate + estimationResult.stateTaxEstimate;
         const monthlyPayment = totalTax / 12;
 
         const queryParams = new URLSearchParams({
+          name: data.name.split(' ')[0],
           federalTax: estimationResult.federalTaxEstimate.toFixed(2),
           stateTax: estimationResult.stateTaxEstimate.toFixed(2),
           effectiveRate: estimationResult.effectiveTaxRate.toFixed(2),
@@ -111,31 +92,11 @@ export default function SignUpForm() {
         router.push(`/dashboard?${queryParams.toString()}`);
 
       } catch (e: any) {
-        if (e.code === 'auth/email-already-in-use') {
-          setError("This email is already registered. Please sign in instead.");
-        } else {
-          setError("An unexpected error occurred during registration. Please try again.");
-        }
+        setError("An unexpected error occurred. Please try again.");
         console.error(e);
       }
     });
   };
-  
-  if (!isFirebaseConfigured) {
-    return (
-        <Alert>
-            <Terminal className="h-4 w-4" />
-            <AlertTitle>Firebase Not Configured</AlertTitle>
-            <AlertDescription>
-                Authentication is disabled. Please add your Firebase project credentials to the 
-                <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">
-                    .env
-                </code>
-                 file and restart the server.
-            </AlertDescription>
-        </Alert>
-    )
-  }
 
   return (
     <Form {...form}>
@@ -161,42 +122,6 @@ export default function SignUpForm() {
               <FormLabel>Email Address</FormLabel>
               <FormControl>
                 <Input placeholder="student@university.edu" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Password</FormLabel>
-               <FormControl>
-                <div className="relative">
-                  <Input type={showPassword ? "text" : "password"} placeholder="••••••••" {...field} />
-                  <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </Button>
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="confirmPassword"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
-              <FormControl>
-                <div className="relative">
-                  <Input type={showConfirmPassword ? "text" : "password"} placeholder="••••••••" {...field} />
-                   <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
-                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </Button>
-                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -385,7 +310,7 @@ export default function SignUpForm() {
 
         {error && (
           <Alert variant="destructive">
-            <AlertTitle>Registration Error</AlertTitle>
+            <AlertTitle>Error</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
