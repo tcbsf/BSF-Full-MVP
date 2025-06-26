@@ -264,6 +264,7 @@ export default function SignUpForm() {
                     placeholder="50000"
                     className="pl-8"
                     {...field}
+                    onChange={(e) => field.onChange(e.target.valueAsNumber)}
                     value={field.value ?? ""}
                   />
                 </div>
@@ -299,7 +300,7 @@ export default function SignUpForm() {
           )}
         />
 
-        {formState?.message && formState.errors && (
+        {formState?.message && (
           <Alert variant="destructive">
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>{formState.message}</AlertDescription>
