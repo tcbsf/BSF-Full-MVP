@@ -54,7 +54,13 @@ export async function registerAndEstimate(
 
     redirect(`/dashboard?${queryParams.toString()}`);
 
-  } catch (e) {
+  } catch (e: any) {
+    // This is a special error thrown by Next.js's redirect function.
+    // We must re-throw it to allow the redirect to happen.
+    if (e.digest === 'NEXT_REDIRECT') {
+      throw e;
+    }
+
     console.error(e);
     const errorMessage = e instanceof Error ? e.message : "An unexpected error occurred.";
     return {
