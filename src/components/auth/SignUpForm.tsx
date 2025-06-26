@@ -1,9 +1,8 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useTransition } from "react";
 import { DollarSign, Loader2 } from "lucide-react";
 
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
@@ -18,7 +17,6 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-  useFormContext,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import {
@@ -31,10 +29,21 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "../ui/textarea";
 
+function SubmitButton({ isPending }: { isPending: boolean }) {
+  return (
+    <Button type="submit" disabled={isPending} size="lg">
+      {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+      Register
+    </Button>
+  );
+}
+
 export default function SignUpForm() {
   const [formState, formAction] = useActionState(registerAndEstimate, {
     message: "",
   });
+
+  const [isPending, startTransition] = useTransition();
 
   const form = useForm<SignUpInput>({
     resolver: zodResolver(SignUpSchema),
@@ -62,22 +71,24 @@ export default function SignUpForm() {
         const field = key as keyof SignUpInput;
         const message = errors[field];
         if (message) {
-            form.setError(field, { type: 'server', message });
+          form.setError(field, { type: "server", message });
         }
       }
     }
   }, [formState, form]);
 
-  const processForm = async (data: SignUpInput) => {
+  const processForm = (data: SignUpInput) => {
     const formData = new FormData();
     for (const key of Object.keys(data) as Array<keyof SignUpInput>) {
-        const value = data[key];
-        if (value !== undefined && value !== null) {
-            formData.append(key, String(value));
-        }
+      const value = data[key];
+      if (value !== undefined && value !== null) {
+        formData.append(key, String(value));
+      }
     }
-    formAction(formData);
-  }
+    startTransition(() => {
+      formAction(formData);
+    });
+  };
 
   return (
     <Form {...form}>
@@ -126,7 +137,10 @@ export default function SignUpForm() {
             name="state"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="State" />
@@ -215,7 +229,10 @@ export default function SignUpForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Year</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value}>
+              <Select
+                onValueChange={field.onChange}
+                defaultValue={field.value}
+              >
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue placeholder="Select your academic year" />
@@ -242,7 +259,13 @@ export default function SignUpForm() {
               <FormControl>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input type="number" placeholder="50000" className="pl-8" {...field} value={field.value ?? ''} />
+                  <Input
+                    type="number"
+                    placeholder="50000"
+                    className="pl-8"
+                    {...field}
+                    value={field.value ?? ""}
+                  />
                 </div>
               </FormControl>
               <FormMessage />
@@ -284,10 +307,7 @@ export default function SignUpForm() {
         )}
 
         <div className="flex justify-center pt-2">
-          <Button type="submit" disabled={form.formState.isSubmitting} size="lg">
-            {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Register
-          </Button>
+          <SubmitButton isPending={isPending} />
         </div>
       </form>
     </Form>
