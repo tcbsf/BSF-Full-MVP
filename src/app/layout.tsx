@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/Header';
 
 export const metadata: Metadata = {
-  title: 'Tax MVP - Financial Management for NIL Athletes',
+  title: 'Boxscore Financial - Financial Management for NIL Athletes',
   description:
     'The leading provider of financial services for college athletes with NIL income. We help you manage your taxes and finances with ease.',
 };

@@ -36,7 +36,7 @@ export default function Home() {
               Win the Financial Game
             </h1>
             <p className="mt-6 text-lg leading-8 text-muted-foreground font-body">
-              Tax MVP is the ultimate financial playbook for college athletes. We handle your NIL tax obligations so you can focus on your performance.
+              Boxscore Financial is the ultimate financial playbook for college athletes. We handle your NIL tax obligations so you can focus on your performance.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Button asChild size="lg">
@@ -81,7 +81,7 @@ export default function Home() {
 
       <footer className="w-full py-10 bg-card">
         <div className="container mx-auto text-center text-muted-foreground font-body">
-          <p>&copy; {new Date().getFullYear()} Tax MVP. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Boxscore Financial. All rights reserved.</p>
         </div>
       </footer>
     </div>
