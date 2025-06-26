@@ -218,7 +218,7 @@ export default function SignUpForm() {
               <FormControl>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input type="number" placeholder="50000" className="pl-8" {...field} />
+                  <Input type="number" placeholder="50000" className="pl-8" {...field} value={field.value ?? ''} />
                 </div>
               </FormControl>
               <FormMessage />
