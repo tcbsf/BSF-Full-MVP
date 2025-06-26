@@ -1,3 +1,15 @@
+"use client";
+
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import {
   Card,
   CardContent,
@@ -38,9 +50,25 @@ const PaymentPlan = ({ monthlyPayment }: PaymentPlanProps) => {
         </p>
       </CardContent>
       <CardFooter>
-        <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-          Set Up Automatic Payments
-        </Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+              Set Up Automatic Payments
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Feature Coming Soon!</AlertDialogTitle>
+              <AlertDialogDescription>
+                We're working hard to integrate with our payment partners to
+                enable automatic savings. Please check back later for updates.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogAction>Got it</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </CardFooter>
     </Card>
   );
