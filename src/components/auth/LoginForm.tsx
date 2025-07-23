@@ -25,7 +25,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" disabled={isPending} size="lg" className="w-full">
+    <Button type="submit" disabled={isPending || !isFirebaseConfigured} size="lg" className="w-full">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Sign In
     </Button>
@@ -76,7 +76,7 @@ export default function LoginForm() {
               <FormItem>
               <FormLabel>Email Address</FormLabel>
               <FormControl>
-                  <Input placeholder="student@university.edu" {...field} />
+                  <Input placeholder="student@university.edu" {...field} disabled={!isFirebaseConfigured} />
               </FormControl>
               <FormMessage />
               </FormItem>
@@ -89,7 +89,7 @@ export default function LoginForm() {
               <FormItem>
               <FormLabel>Password</FormLabel>
               <FormControl>
-                  <Input type="password" placeholder="••••••••" {...field} />
+                  <Input type="password" placeholder="••••••••" {...field} disabled={!isFirebaseConfigured}/>
               </FormControl>
               <FormMessage />
               </FormItem>
@@ -101,6 +101,15 @@ export default function LoginForm() {
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
           </Alert>
+        )}
+
+        {!isFirebaseConfigured && (
+            <Alert variant="destructive">
+                <AlertTitle>Firebase Not Configured</AlertTitle>
+                <AlertDescription>
+                Login is disabled. Please add your Firebase project credentials to the .env.local file and restart the server.
+                </AlertDescription>
+            </Alert>
         )}
         
         <div className="flex flex-col items-center gap-4 pt-2">
