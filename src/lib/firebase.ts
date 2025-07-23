@@ -10,8 +10,12 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+function allConfigValuesPresent(config: typeof firebaseConfig): boolean {
+    return Object.values(config).every(value => value && !value.startsWith('your_'));
+}
+
 // We check if the config is valid, which will be used to conditionally render UI.
-export const isFirebaseConfigured = !!firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('your_');
+export const isFirebaseConfigured = allConfigValuesPresent(firebaseConfig);
 
 // Initialize Firebase only if the config is valid.
 const app = isFirebaseConfigured && !getApps().length ? initializeApp(firebaseConfig) : (isFirebaseConfigured ? getApp() : null);
