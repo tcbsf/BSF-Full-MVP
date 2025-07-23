@@ -3,14 +3,15 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useTransition } from "react";
-import { DollarSign, Loader2, Terminal } from "lucide-react";
+import { DollarSign, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
 import { getTaxEstimation } from "@/lib/actions";
 import { usStates, academicYears } from "@/lib/constants";
-import { auth, isFirebaseConfigured } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -32,9 +33,9 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "../ui/textarea";
 
-function SubmitButton({ isPending }: { isPending: boolean }) {
+function SubmitButton({ isPending, disabled }: { isPending: boolean, disabled: boolean }) {
   return (
-    <Button type="submit" disabled={isPending || !isFirebaseConfigured} size="lg">
+    <Button type="submit" disabled={isPending || disabled} size="lg">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Calculate, Register & Continue
     </Button>
@@ -43,6 +44,7 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
 
 export default function SignUpForm() {
   const router = useRouter();
+  const { isFirebaseConfigured } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const form = useForm<SignUpInput>({
@@ -373,7 +375,7 @@ export default function SignUpForm() {
         )}
         
         <div className="flex justify-center pt-2">
-          <SubmitButton isPending={isPending} />
+          <SubmitButton isPending={isPending} disabled={allFieldsDisabled} />
         </div>
       </form>
     </Form>

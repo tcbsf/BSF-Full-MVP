@@ -3,13 +3,14 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useTransition } from "react";
-import { Loader2, Terminal } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import { LoginSchema, type LoginInput } from "@/lib/schemas";
-import { auth, isFirebaseConfigured } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -23,9 +24,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-function SubmitButton({ isPending }: { isPending: boolean }) {
+function SubmitButton({ isPending, disabled }: { isPending: boolean, disabled: boolean }) {
   return (
-    <Button type="submit" disabled={isPending || !isFirebaseConfigured} size="lg" className="w-full">
+    <Button type="submit" disabled={isPending || disabled} size="lg" className="w-full">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Sign In
     </Button>
@@ -34,6 +35,7 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
 
 export default function LoginForm() {
   const router = useRouter();
+  const { isFirebaseConfigured } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -68,6 +70,8 @@ export default function LoginForm() {
     });
   };
 
+  const allFieldsDisabled = !isFirebaseConfigured;
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(processForm)} className="space-y-4">
@@ -78,7 +82,7 @@ export default function LoginForm() {
               <FormItem>
               <FormLabel>Email Address</FormLabel>
               <FormControl>
-                  <Input placeholder="student@university.edu" {...field} disabled={!isFirebaseConfigured} />
+                  <Input placeholder="student@university.edu" {...field} disabled={allFieldsDisabled} />
               </FormControl>
               <FormMessage />
               </FormItem>
@@ -91,7 +95,7 @@ export default function LoginForm() {
               <FormItem>
               <FormLabel>Password</FormLabel>
               <FormControl>
-                  <Input type="password" placeholder="••••••••" {...field} disabled={!isFirebaseConfigured}/>
+                  <Input type="password" placeholder="••••••••" {...field} disabled={allFieldsDisabled}/>
               </FormControl>
               <FormMessage />
               </FormItem>
@@ -115,7 +119,7 @@ export default function LoginForm() {
         )}
         
         <div className="flex flex-col items-center gap-4 pt-2">
-          <SubmitButton isPending={isPending} />
+          <SubmitButton isPending={isPending} disabled={allFieldsDisabled} />
           <Button variant="link" asChild>
              <Link href="/register">Don't have an account? Sign Up</Link>
           </Button>
