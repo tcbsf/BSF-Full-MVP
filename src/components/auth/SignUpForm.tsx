@@ -103,7 +103,9 @@ export default function SignUpForm() {
         router.push(`/dashboard?${queryParams.toString()}`);
 
       } catch (e: any) {
-        if (e.code === 'auth/email-already-in-use') {
+        if (e.code === 'auth/invalid-api-key') {
+          setError("Firebase API Key is not valid. Please check your .env.local file and Firebase project settings.");
+        } else if (e.code === 'auth/email-already-in-use') {
           setError("This email is already registered. Please use the login page.");
         } else {
           setError("An unexpected error occurred during registration. Please try again.");

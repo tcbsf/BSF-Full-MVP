@@ -56,7 +56,9 @@ export default function LoginForm() {
         await signInWithEmailAndPassword(auth, data.email, data.password);
         router.push("/dashboard");
       } catch (e: any) {
-        if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') {
+        if (e.code === 'auth/invalid-api-key') {
+          setError("Firebase API Key is not valid. Please check your .env.local file and Firebase project settings.");
+        } else if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') {
           setError("Invalid email or password. Please try again.");
         } else {
           setError("An unexpected error occurred. Please try again later.");
