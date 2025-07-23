@@ -13,12 +13,8 @@ const firebaseConfig = {
 // We check if the config is valid, which will be used to conditionally render UI.
 export const isFirebaseConfigured = !!firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('your_');
 
-
-// Initialize Firebase.
-// The SDK is resilient to being initialized with invalid config.
-// Errors will be thrown on specific service calls (e.g., auth actions) if the config is bad.
-// We will guard these calls in the UI based on `isFirebaseConfigured`.
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const auth = getAuth(app);
+// Initialize Firebase only if the config is valid.
+const app = isFirebaseConfigured && !getApps().length ? initializeApp(firebaseConfig) : (isFirebaseConfigured ? getApp() : null);
+const auth = app ? getAuth(app) : ({} as any);
 
 export { app, auth };
