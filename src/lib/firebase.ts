@@ -1,7 +1,7 @@
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { initializeApp, getApps, getApp, type FirebaseOptions } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
-const firebaseConfig = {
+const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
@@ -10,15 +10,13 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-function allConfigValuesPresent(config: typeof firebaseConfig): boolean {
-    return Object.values(config).every(value => value && !value.startsWith('your_'));
+function allConfigValuesPresent(config: FirebaseOptions): boolean {
+    return Object.values(config).every(value => value && !String(value).startsWith('your_'));
 }
 
-// We check if the config is valid, which will be used to conditionally render UI.
 export const isFirebaseConfigured = allConfigValuesPresent(firebaseConfig);
 
-// Initialize Firebase only if the config is valid.
-const app = isFirebaseConfigured && !getApps().length ? initializeApp(firebaseConfig) : (isFirebaseConfigured ? getApp() : null);
+const app = isFirebaseConfigured ? (getApps().length ? getApp() : initializeApp(firebaseConfig)) : null;
 const auth = app ? getAuth(app) : ({} as any);
 
 export { app, auth };

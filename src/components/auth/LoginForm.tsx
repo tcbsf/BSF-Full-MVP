@@ -25,7 +25,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" disabled={isPending || !isFirebaseConfigured} size="lg" className="w-full">
+    <Button type="submit" disabled={isPending} size="lg" className="w-full">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Sign In
     </Button>
@@ -48,7 +48,7 @@ export default function LoginForm() {
   const processForm = async (data: LoginInput) => {
     setError(null);
     if (!isFirebaseConfigured) {
-      setError("Firebase is not configured. Please add your project credentials to .env.local");
+      setError("Firebase is not configured. Please add your project credentials to the .env.local file and restart the development server.");
       return;
     }
     startTransition(async () => {
@@ -60,8 +60,8 @@ export default function LoginForm() {
           setError("Invalid email or password. Please try again.");
         } else {
           setError("An unexpected error occurred. Please try again later.");
+          console.error(e);
         }
-        console.error(e);
       }
     });
   };
@@ -69,6 +69,40 @@ export default function LoginForm() {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(processForm)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+              <FormItem>
+              <FormLabel>Email Address</FormLabel>
+              <FormControl>
+                  <Input placeholder="student@university.edu" {...field} />
+              </FormControl>
+              <FormMessage />
+              </FormItem>
+          )}
+          />
+          <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+              <FormItem>
+              <FormLabel>Password</FormLabel>
+              <FormControl>
+                  <Input type="password" placeholder="••••••••" {...field} />
+              </FormControl>
+              <FormMessage />
+              </FormItem>
+          )}
+        />
+        
+        {error && (
+          <Alert variant="destructive">
+            <AlertTitle>Error</AlertTitle>
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+        
         {!isFirebaseConfigured && (
             <Alert>
                 <Terminal className="h-4 w-4" />
@@ -82,45 +116,10 @@ export default function LoginForm() {
                 </AlertDescription>
             </Alert>
         )}
-        <fieldset disabled={!isFirebaseConfigured} className="space-y-4">
-            <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>Email Address</FormLabel>
-                <FormControl>
-                    <Input placeholder="student@university.edu" {...field} />
-                </FormControl>
-                <FormMessage />
-                </FormItem>
-            )}
-            />
-            <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>Password</FormLabel>
-                <FormControl>
-                    <Input type="password" placeholder="••••••••" {...field} />
-                </FormControl>
-                <FormMessage />
-                </FormItem>
-            )}
-            />
-        </fieldset>
-
-        {error && (
-          <Alert variant="destructive">
-            <AlertTitle>Error</AlertTitle>
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
 
         <div className="flex flex-col items-center gap-4 pt-2">
           <SubmitButton isPending={isPending} />
-          <Button variant="link" asChild disabled={!isFirebaseConfigured}>
+          <Button variant="link" asChild>
              <Link href="/register">Don't have an account? Sign Up</Link>
           </Button>
         </div>
