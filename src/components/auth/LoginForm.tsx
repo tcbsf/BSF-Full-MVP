@@ -103,20 +103,6 @@ export default function LoginForm() {
           </Alert>
         )}
         
-        {!isFirebaseConfigured && (
-            <Alert>
-                <Terminal className="h-4 w-4" />
-                <AlertTitle>Firebase Not Configured</AlertTitle>
-                <AlertDescription>
-                    Authentication is disabled. Please add your Firebase project credentials to the 
-                    <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">
-                        .env.local
-                    </code>
-                     file and restart the server.
-                </AlertDescription>
-            </Alert>
-        )}
-
         <div className="flex flex-col items-center gap-4 pt-2">
           <SubmitButton isPending={isPending} />
           <Button variant="link" asChild>

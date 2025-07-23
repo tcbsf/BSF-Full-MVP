@@ -357,20 +357,6 @@ export default function SignUpForm() {
           </Alert>
         )}
         
-        {!isFirebaseConfigured && (
-            <Alert>
-                <Terminal className="h-4 w-4" />
-                <AlertTitle>Firebase Not Configured</AlertTitle>
-                <AlertDescription>
-                    Registration is disabled. Please add your Firebase project credentials to the 
-                    <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">
-                        .env.local
-                    </code>
-                     file and restart the server.
-                </AlertDescription>
-            </Alert>
-        )}
-
         <div className="flex justify-center pt-2">
           <SubmitButton isPending={isPending} />
         </div>

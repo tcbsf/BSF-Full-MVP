@@ -11,7 +11,7 @@ const firebaseConfig: FirebaseOptions = {
 };
 
 function allConfigValuesPresent(config: FirebaseOptions): boolean {
-    return Object.values(config).every(value => value && !String(value).startsWith('your_'));
+    return Object.values(config).every(value => !!value);
 }
 
 export const isFirebaseConfigured = allConfigValuesPresent(firebaseConfig);
