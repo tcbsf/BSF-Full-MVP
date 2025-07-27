@@ -11,10 +11,10 @@ export async function getTaxEstimation(
 ): Promise<TaxEstimationResult> {
   if (!process.env.GOOGLE_API_KEY) {
     return {
-      error: "The AI tax estimation service is not configured. Please add your GOOGLE_API_KEY to a .env.local file.",
-      federalTaxEstimate: 0,
-      stateTaxEstimate: 0,
-      effectiveTaxRate: 0,
+        error: "The AI tax estimation service is not configured. Please add your GOOGLE_API_KEY to a .env.local file.",
+        federalTaxEstimate: 0,
+        stateTaxEstimate: 0,
+        effectiveTaxRate: 0,
     };
   }
   

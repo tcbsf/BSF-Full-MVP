@@ -30,3 +30,25 @@ export default function RegisterPage() {
     </div>
   );
 }
+const handleCalculate = async () => {
+  console.log("✅ OpenAI estimateTaxes handler called"); // Add this line
+
+  setLoading(true);
+  setResult("");
+
+  try {
+    const parsedAmount = parseFloat(nilAmount);
+    if (isNaN(parsedAmount) || parsedAmount <= 0) {
+      setResult("Please enter a valid dollar amount.");
+      return;
+    }
+
+    const response = await estimateTaxes(parsedAmount);
+    setResult(response);
+  } catch (error) {
+    console.error("Error during tax estimation:", error);
+    setResult("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
