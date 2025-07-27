@@ -1,8 +1,11 @@
+"use client";
+
 import SignUpForm from "@/components/auth/SignUpForm";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Logo from "@/components/Logo";
 
 export default function RegisterPage() {
+  
   return (
     <div className="container py-12 md:py-16">
       <div className="mx-auto max-w-2xl flex flex-col items-center text-center gap-8">
