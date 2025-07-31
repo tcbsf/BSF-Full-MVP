@@ -17,10 +17,7 @@ const firebaseConfig: FirebaseOptions = {
 // The configuration is always present now.
 export const isFirebaseConfigured = true;
 
-const app = getApps().length
-    ? getApp()
-    : initializeApp(firebaseConfig);
-
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 export { app, auth };

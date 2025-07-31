@@ -11,7 +11,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
 import { getTaxEstimation } from "@/lib/actions";
 import { usStates, academicYears } from "@/lib/constants";
-import { auth } from "@/lib/firebase";
+import { auth, isFirebaseConfigured } from "@/lib/firebase";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -35,7 +35,7 @@ import { Textarea } from "../ui/textarea";
 
 function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" disabled={isPending} size="lg">
+    <Button type="submit" disabled={isPending || !isFirebaseConfigured} size="lg">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Calculate, Register & Continue
     </Button>
@@ -69,6 +69,11 @@ export default function SignUpForm() {
 
   const processForm = async (data: SignUpInput) => {
     setError(null);
+    if (!isFirebaseConfigured) {
+      setError("Firebase is not configured correctly. Please check your project credentials.");
+      return;
+    }
+    
     startTransition(async () => {
       try {
         const estimationResult = await getTaxEstimation({
@@ -99,6 +104,8 @@ export default function SignUpForm() {
       } catch (e: any) {
         if (e.code === 'auth/email-already-in-use') {
           setError("This email is already registered. Please use the login page.");
+        } else if (e.code === 'auth/configuration-not-found') {
+          setError("Firebase is not configured correctly. Please check your project credentials.");
         } else {
           setError("An unexpected error occurred during registration. Please try again.");
           console.error(e);
