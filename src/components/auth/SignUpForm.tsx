@@ -100,8 +100,6 @@ export default function SignUpForm() {
       } catch (e: any) {
         if (e.code === 'auth/email-already-in-use') {
           setError("This email is already registered. Please use the login page.");
-        } else if (e.code === 'auth/configuration-not-found') {
-          setError("Firebase is not configured correctly. Please check your project credentials.");
         } else {
           setError("An unexpected error occurred during registration. Please try again.");
           console.error(e);
