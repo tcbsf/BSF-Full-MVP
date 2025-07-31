@@ -63,7 +63,10 @@ export default function LoginForm() {
           setError("Firebase API Key is not valid. Please check your .env.local file and Firebase project settings.");
         } else if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') {
           setError("Invalid email or password. Please try again.");
-        } else {
+        } else if (e.code === 'auth/configuration-not-found') {
+            setError("Firebase is not configured correctly. Please check your project credentials.");
+        }
+        else {
           setError("An unexpected error occurred. Please try again later.");
           console.error(e);
         }
