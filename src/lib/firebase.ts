@@ -2,24 +2,25 @@
 import { initializeApp, getApps, getApp, type FirebaseOptions } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
+// IMPORTANT: This configuration is hardcoded for the prototyping environment
+// to bypass issues with environment variable loading in Next.js.
+// These are public keys, and security is managed by Firebase Security Rules.
 const firebaseConfig: FirebaseOptions = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyBbU8T5Kg8iqhb1PQoBGe79YtwwbcYlZOg",
+  authDomain: "tax-mvp.firebaseapp.com",
+  projectId: "tax-mvp",
+  storageBucket: "tax-mvp.firebasestorage.app",
+  messagingSenderId: "953163135950",
+  appId: "1:953163135950:web:f6dadc5912aaea91d6099f",
 };
 
-// A more robust check to ensure the config is truly present.
-export const isFirebaseConfigured = !!firebaseConfig.apiKey;
+// The configuration is always present now.
+export const isFirebaseConfigured = true;
 
-const app = isFirebaseConfigured
-  ? getApps().length
+const app = getApps().length
     ? getApp()
-    : initializeApp(firebaseConfig)
-  : null;
+    : initializeApp(firebaseConfig);
 
-const auth = app ? getAuth(app) : {};
+const auth = getAuth(app);
 
 export { app, auth };

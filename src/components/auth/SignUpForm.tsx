@@ -12,7 +12,6 @@ import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
 import { getTaxEstimation } from "@/lib/actions";
 import { usStates, academicYears } from "@/lib/constants";
 import { auth } from "@/lib/firebase";
-import { useAuth } from "@/components/auth/AuthProvider";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -34,9 +33,9 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "../ui/textarea";
 
-function SubmitButton({ isPending, disabled }: { isPending: boolean, disabled: boolean }) {
+function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" disabled={isPending || disabled} size="lg">
+    <Button type="submit" disabled={isPending} size="lg">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Calculate, Register & Continue
     </Button>
@@ -45,7 +44,6 @@ function SubmitButton({ isPending, disabled }: { isPending: boolean, disabled: b
 
 export default function SignUpForm() {
   const router = useRouter();
-  const { isFirebaseConfigured } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const form = useForm<SignUpInput>({
@@ -68,15 +66,9 @@ export default function SignUpForm() {
       confirmPassword: "",
     },
   });
-  
-  const allFieldsDisabled = !isFirebaseConfigured;
 
   const processForm = async (data: SignUpInput) => {
     setError(null);
-     if (!isFirebaseConfigured) {
-      setError("Firebase is not configured. Please add your project credentials to the .env.local file and restart the development server.");
-      return;
-    }
     startTransition(async () => {
       try {
         const estimationResult = await getTaxEstimation({
@@ -105,12 +97,8 @@ export default function SignUpForm() {
         router.push(`/dashboard?${queryParams.toString()}`);
 
       } catch (e: any) {
-        if (e.code === 'auth/invalid-api-key') {
-          setError("Firebase API Key is not valid. Please check your .env.local file and Firebase project settings.");
-        } else if (e.code === 'auth/email-already-in-use') {
+        if (e.code === 'auth/email-already-in-use') {
           setError("This email is already registered. Please use the login page.");
-        } else if (e.code === 'auth/configuration-not-found') {
-            setError("Firebase is not configured correctly. Please check your project credentials.");
         } else {
           setError("An unexpected error occurred during registration. Please try again.");
           console.error(e);
@@ -130,7 +118,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>Name</FormLabel>
             <FormControl>
-                <Input placeholder="Michael Jordan" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="Michael Jordan" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -143,7 +131,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>Email Address</FormLabel>
             <FormControl>
-                <Input placeholder="student@university.edu" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="student@university.edu" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -156,7 +144,7 @@ export default function SignUpForm() {
                 <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>
-                    <Input type="password" placeholder="••••••••" {...field} disabled={allFieldsDisabled} />
+                    <Input type="password" placeholder="••••••••" {...field} />
                 </FormControl>
                 <FormMessage />
                 </FormItem>
@@ -169,7 +157,7 @@ export default function SignUpForm() {
                 <FormItem>
                 <FormLabel>Confirm Password</FormLabel>
                 <FormControl>
-                    <Input type="password" placeholder="••••••••" {...field} disabled={allFieldsDisabled} />
+                    <Input type="password" placeholder="••••••••" {...field} />
                 </FormControl>
                 <FormMessage />
                 </FormItem>
@@ -182,7 +170,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>Address</FormLabel>
             <FormControl>
-                <Textarea placeholder="123 Main Street" {...field} disabled={allFieldsDisabled} />
+                <Textarea placeholder="123 Main Street" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -195,7 +183,7 @@ export default function SignUpForm() {
             render={({ field }) => (
             <FormItem>
                 <FormControl>
-                <Input placeholder="City" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="City" {...field} />
                 </FormControl>
                 <FormMessage />
             </FormItem>
@@ -209,7 +197,6 @@ export default function SignUpForm() {
                 <Select
                 onValueChange={field.onChange}
                 defaultValue={field.value}
-                disabled={allFieldsDisabled}
                 >
                 <FormControl>
                     <SelectTrigger>
@@ -234,7 +221,7 @@ export default function SignUpForm() {
             render={({ field }) => (
             <FormItem>
                 <FormControl>
-                <Input placeholder="Zip Code" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="Zip Code" {...field} />
                 </FormControl>
                 <FormMessage />
             </FormItem>
@@ -248,7 +235,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>Social Security Number</FormLabel>
             <FormControl>
-                <Input placeholder="XXX-XX-XXXX" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="XXX-XX-XXXX" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -261,7 +248,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>School</FormLabel>
             <FormControl>
-                <Input placeholder="University of North Carolina" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="University of North Carolina" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -274,7 +261,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>Sport</FormLabel>
             <FormControl>
-                <Input placeholder="Basketball" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="Basketball" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -287,7 +274,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>Position</FormLabel>
             <FormControl>
-                <Input placeholder="Shooting Guard" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="Shooting Guard" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -302,7 +289,6 @@ export default function SignUpForm() {
             <Select
                 onValueChange={field.onChange}
                 defaultValue={field.value}
-                disabled={allFieldsDisabled}
             >
                 <FormControl>
                 <SelectTrigger>
@@ -337,7 +323,6 @@ export default function SignUpForm() {
                     {...field}
                     value={field.value ?? ''}
                     onChange={(e) => field.onChange(e.target.value === '' ? undefined : e.target.valueAsNumber)}
-                    disabled={allFieldsDisabled}
                 />
                 </div>
             </FormControl>
@@ -353,7 +338,7 @@ export default function SignUpForm() {
             <FormItem>
             <FormLabel>Phone Number</FormLabel>
             <FormControl>
-                <Input placeholder="(123) 456-7890" {...field} disabled={allFieldsDisabled} />
+                <Input placeholder="(123) 456-7890" {...field} />
             </FormControl>
             <FormMessage />
             </FormItem>
@@ -366,18 +351,9 @@ export default function SignUpForm() {
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
-
-        {!isFirebaseConfigured && (
-            <Alert variant="destructive">
-                <AlertTitle>Firebase Not Configured</AlertTitle>
-                <AlertDescription>
-                Registration is disabled. Please add your Firebase project credentials to the .env.local file and restart the server.
-                </AlertDescription>
-            </Alert>
-        )}
         
         <div className="flex justify-center pt-2">
-          <SubmitButton isPending={isPending} disabled={allFieldsDisabled} />
+          <SubmitButton isPending={isPending} />
         </div>
       </form>
     </Form>
