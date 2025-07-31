@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -78,10 +79,9 @@ export default function SignUpForm() {
     }
     startTransition(async () => {
       try {
-        const stateFullName = usStates.find(s => s.value === data.state)?.label || data.state;
         const estimationResult = await getTaxEstimation({
           nilCompensation: data.nilCompensation,
-          state: stateFullName,
+          state: data.state,
         });
 
         if (estimationResult.error) {

@@ -1,13 +1,15 @@
+
 'use server';
 
-import { estimateNILTaxes, type EstimateNILTaxesOutput, EstimateNILTaxesInput } from "@/ai/flows/estimate-nil-taxes";
+import { estimateNILTaxes, EstimateNILTaxesInput, EstimateNILTaxesOutput } from "@/lib/estimateTaxes";
+import { usStates } from "./constants";
 
 interface TaxEstimationResult extends EstimateNILTaxesOutput {
   error?: string;
 }
 
 export async function getTaxEstimation(
-  input: EstimateNILTaxesInput
+  input: { nilCompensation: number, state: string }
 ): Promise<TaxEstimationResult> {
   if (!process.env.OPENAI_API_KEY) {
     return {
@@ -17,17 +19,19 @@ export async function getTaxEstimation(
       error: "OpenAI API key missing. Please add OPENAI_API_KEY to your .env.local file.",
     };
   }
-  
-  
+
   try {
-    const estimationResult = await estimateNILTaxes(input);
+    const stateLabel = usStates.find(s => s.value === input.state)?.label || input.state;
+    const estimationResult = await estimateNILTaxes({
+      nilAmount: input.nilCompensation,
+      state: stateLabel,
+    });
     return estimationResult;
   } catch (e: any) {
     console.error(e);
     let errorMessage = e instanceof Error ? e.message : "An unexpected error occurred.";
-    // Provide a more specific message for the precondition failed error.
-    if (errorMessage.includes('FAILED_PRECONDITION')) {
-        errorMessage = "The AI service is not configured correctly. Please ensure your GOOGLE_API_KEY is valid and has the Generative Language API enabled in your Google Cloud project.";
+    if (errorMessage.includes('API key')) {
+        errorMessage = "The OpenAI API key is not valid. Please check your .env.local file and OpenAI project settings.";
     }
     return {
         error: `Failed to estimate taxes: ${errorMessage}`,
