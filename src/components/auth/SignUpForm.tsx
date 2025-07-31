@@ -11,7 +11,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
 import { getTaxEstimation } from "@/lib/actions";
 import { usStates, academicYears } from "@/lib/constants";
-import { auth, isFirebaseConfigured } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -35,7 +35,7 @@ import { Textarea } from "../ui/textarea";
 
 function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" disabled={isPending || !isFirebaseConfigured} size="lg">
+    <Button type="submit" disabled={isPending} size="lg">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Calculate, Register & Continue
     </Button>
@@ -69,10 +69,6 @@ export default function SignUpForm() {
 
   const processForm = async (data: SignUpInput) => {
     setError(null);
-    if (!isFirebaseConfigured) {
-      setError("Firebase is not configured correctly. Please check your project credentials.");
-      return;
-    }
     
     startTransition(async () => {
       try {

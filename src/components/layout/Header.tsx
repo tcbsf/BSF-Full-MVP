@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -9,7 +10,7 @@ import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
 
 const Header = () => {
-  const { user, loading, isFirebaseConfigured } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
 
   const handleSignOut = async () => {
@@ -26,7 +27,7 @@ const Header = () => {
         <div className="flex items-center gap-4">
           {loading ? (
             <Skeleton className="h-9 w-24" />
-          ) : isFirebaseConfigured && user ? (
+          ) : user ? (
             <>
               <Button variant="ghost" asChild>
                 <Link href="/dashboard">Dashboard</Link>

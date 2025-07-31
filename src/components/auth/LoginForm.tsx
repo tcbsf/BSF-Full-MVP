@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import { LoginSchema, type LoginInput } from "@/lib/schemas";
-import { auth, isFirebaseConfigured } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -26,7 +26,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" disabled={isPending || !isFirebaseConfigured} size="lg" className="w-full">
+    <Button type="submit" disabled={isPending} size="lg" className="w-full">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Sign In
     </Button>
@@ -48,10 +48,6 @@ export default function LoginForm() {
 
   const processForm = async (data: LoginInput) => {
     setError(null);
-     if (!isFirebaseConfigured) {
-      setError("Firebase is not configured correctly. Please check your project credentials.");
-      return;
-    }
     startTransition(async () => {
       try {
         await signInWithEmailAndPassword(auth, data.email, data.password);
