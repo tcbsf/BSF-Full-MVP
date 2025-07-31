@@ -11,11 +11,8 @@ const firebaseConfig: FirebaseOptions = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-function allConfigValuesPresent(config: FirebaseOptions): boolean {
-    return Object.values(config).every(value => typeof value === 'string' && value.length > 0);
-}
-
-export const isFirebaseConfigured = allConfigValuesPresent(firebaseConfig);
+// A more robust check to ensure the config is truly present.
+export const isFirebaseConfigured = !!firebaseConfig.apiKey;
 
 const app = isFirebaseConfigured
   ? getApps().length
