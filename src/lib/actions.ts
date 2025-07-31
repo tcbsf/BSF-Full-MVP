@@ -9,14 +9,15 @@ interface TaxEstimationResult extends EstimateNILTaxesOutput {
 export async function getTaxEstimation(
   input: EstimateNILTaxesInput
 ): Promise<TaxEstimationResult> {
-  if (!process.env.GOOGLE_API_KEY) {
+  if (!process.env.OPENAI_API_KEY) {
     return {
-        error: "The AI tax estimation service is not configured. Please add your GOOGLE_API_KEY to a .env.local file.",
-        federalTaxEstimate: 0,
-        stateTaxEstimate: 0,
-        effectiveTaxRate: 0,
+      federalTaxEstimate: 0,
+      stateTaxEstimate: 0,
+      effectiveTaxRate: 0,
+      error: "OpenAI API key missing. Please add OPENAI_API_KEY to your .env.local file.",
     };
   }
+  
   
   try {
     const estimationResult = await estimateNILTaxes(input);

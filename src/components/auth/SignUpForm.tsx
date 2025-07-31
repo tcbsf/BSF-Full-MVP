@@ -37,7 +37,7 @@ function SubmitButton({ isPending, disabled }: { isPending: boolean, disabled: b
   return (
     <Button type="submit" disabled={isPending || disabled} size="lg">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-      , Register & Continue
+      Calculate, Register & Continue
     </Button>
   );
 }
@@ -381,5 +381,3 @@ export default function SignUpForm() {
     </Form>
   );
 }
-
-    
