@@ -1,3 +1,4 @@
+
 "use client";
 
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
