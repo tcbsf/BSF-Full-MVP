@@ -31,14 +31,14 @@ export async function GET(req: NextRequest) {
     // The Y-axis origin (0) is at the bottom of the page.
     
     // Voucher 4 (Top voucher on page 10)
-    const voucher4_y_offset = 325; // Adjusted base for Voucher 4
+    const voucher4_y_offset = 610; // Base Y coordinate for Voucher 4 fields
     targetPage.drawText(`$${estimatedTax}`, { x: 495, y: voucher4_y_offset, size: fontSize, font, color: rgb(0, 0, 0) });
     targetPage.drawText(name, { x: 65, y: voucher4_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
     targetPage.drawText(ssn, { x: 345, y: voucher4_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
     targetPage.drawText(address, { x: 65, y: voucher4_y_offset - 95, size: fontSize, font, color: rgb(0, 0, 0) });
     
     // Voucher 3 (Bottom voucher on page 10)
-    const voucher3_y_offset = 115; // Adjusted base for Voucher 3
+    const voucher3_y_offset = 400; // Base Y coordinate for Voucher 3 fields
      targetPage.drawText(`$${estimatedTax}`, { x: 495, y: voucher3_y_offset, size: fontSize, font, color: rgb(0, 0, 0) });
      targetPage.drawText(name, { x: 65, y: voucher3_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
      targetPage.drawText(ssn, { x: 345, y: voucher3_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
