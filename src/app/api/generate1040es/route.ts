@@ -31,22 +31,18 @@ export async function GET(req: NextRequest) {
     // The Y-axis origin (0) is at the bottom of the page.
     
     // Voucher 4 (Top voucher on page 10)
-    const voucher4_y_offset = 580;
-    targetPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher4_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
-    targetPage.drawText(name, { x: 58, y: voucher4_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-    targetPage.drawText(ssn, { x: 338, y: voucher4_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-    targetPage.drawText(address, { x: 58, y: voucher4_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
+    const voucher4_y_offset = 575; // Adjusted base for Voucher 4
+    targetPage.drawText(`$${estimatedTax}`, { x: 495, y: voucher4_y_offset, size: fontSize, font, color: rgb(0, 0, 0) });
+    targetPage.drawText(name, { x: 65, y: voucher4_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
+    targetPage.drawText(ssn, { x: 345, y: voucher4_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
+    targetPage.drawText(address, { x: 65, y: voucher4_y_offset - 95, size: fontSize, font, color: rgb(0, 0, 0) });
     
     // Voucher 3 (Middle voucher on page 10)
-    const voucher3_y_offset = 370;
-     targetPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher3_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
-     targetPage.drawText(name, { x: 58, y: voucher3_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-     targetPage.drawText(ssn, { x: 338, y: voucher3_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-     targetPage.drawText(address, { x: 58, y: voucher3_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
-
-    // Note: The original code was filling Vouchers 1 & 2. 
-    // This code now fills Vouchers 3 & 4 which are on a different page.
-    // If you need to fill all 4, you would need to also draw on page 9.
+    const voucher3_y_offset = 365; // Adjusted base for Voucher 3
+     targetPage.drawText(`$${estimatedTax}`, { x: 495, y: voucher3_y_offset, size: fontSize, font, color: rgb(0, 0, 0) });
+     targetPage.drawText(name, { x: 65, y: voucher3_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
+     targetPage.drawText(ssn, { x: 345, y: voucher3_y_offset - 60, size: fontSize, font, color: rgb(0, 0, 0) });
+     targetPage.drawText(address, { x: 65, y: voucher3_y_offset - 95, size: fontSize, font, color: rgb(0, 0, 0) });
 
     const pdfBytes = await pdfDoc.save();
 
