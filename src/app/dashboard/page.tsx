@@ -15,7 +15,8 @@ function DashboardContent() {
   const stateTax = parseFloat(searchParams.get('stateTax') || '0');
   const effectiveRate = parseFloat(searchParams.get('effectiveRate') || '0');
   const monthlyPayment = parseFloat(searchParams.get('monthlyPayment') || '0');
-  const name = searchParams.get('name') || 'Athlete';
+  const fullName = searchParams.get('name') || 'Athlete';
+  const name = fullName.split(' ')[0];
   const ssn = searchParams.get('ssn') || '';
   const address = searchParams.get('address') || '';
   const estimatedTax = (federalTax + stateTax).toFixed(2);
@@ -24,7 +25,7 @@ function DashboardContent() {
   const hasTaxData = federalTax > 0 || stateTax > 0;
 
   const userData = {
-      name,
+      name: fullName,
       ssn,
       address,
       estimatedTax,
