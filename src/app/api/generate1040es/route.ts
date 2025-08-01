@@ -22,18 +22,22 @@ export async function GET(req: NextRequest) {
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontSize = 10;
 
-    // Adjusted coordinates for the IRS Form 1040-ES (2024 version)
-    // Voucher 1
-    firstPage.drawText(`$${estimatedTax}`, { x: 495, y: 708, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(name, { x: 60, y: 648, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(ssn, { x: 340, y: 648, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(address, { x: 60, y: 612, size: fontSize, font, color: rgb(0, 0, 0) });
+    // Corrected coordinates for IRS Form 1040-ES (2024 version)
+    // The Y-axis origin (0) is at the bottom of the page.
     
-    // You could repeat this for the other vouchers on the page if needed,
-    // adjusting the Y coordinates accordingly. For example, Voucher 2:
-    // firstPage.drawText(`$${estimatedTax}`, { x: 495, y: 498, size: fontSize, font, color: rgb(0, 0, 0) });
-    // firstPage.drawText(name, { x: 60, y: 438, size: fontSize, font, color: rgb(0, 0, 0) });
-    // ...and so on.
+    // Voucher 1 (Top voucher on the page)
+    const voucher1_y_offset = 580;
+    firstPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher1_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
+    firstPage.drawText(name, { x: 58, y: voucher1_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+    firstPage.drawText(ssn, { x: 338, y: voucher1_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+    firstPage.drawText(address, { x: 58, y: voucher1_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
+    
+    // Voucher 2 (Second voucher from top)
+    const voucher2_y_offset = 370;
+     firstPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher2_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
+     firstPage.drawText(name, { x: 58, y: voucher2_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+     firstPage.drawText(ssn, { x: 338, y: voucher2_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+     firstPage.drawText(address, { x: 58, y: voucher2_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
 
     const pdfBytes = await pdfDoc.save();
 
