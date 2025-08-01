@@ -17,27 +17,36 @@ export async function GET(req: NextRequest) {
 
     const pdfDoc = await PDFDocument.load(formBytes);
     const pages = pdfDoc.getPages();
-    const firstPage = pages[0];
+    
+    // Page 10 is index 9 in a zero-based array
+    if (pages.length < 10) {
+        throw new Error('The PDF does not have enough pages. Expected at least 10.');
+    }
+    const targetPage = pages[9];
 
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontSize = 10;
 
-    // Corrected coordinates for IRS Form 1040-ES (2024 version)
+    // Coordinates for IRS Form 1040-ES payment vouchers (page 10)
     // The Y-axis origin (0) is at the bottom of the page.
     
-    // Voucher 1 (Top voucher on the page)
-    const voucher1_y_offset = 580;
-    firstPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher1_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(name, { x: 58, y: voucher1_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(ssn, { x: 338, y: voucher1_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(address, { x: 58, y: voucher1_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
+    // Voucher 4 (Top voucher on page 10)
+    const voucher4_y_offset = 580;
+    targetPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher4_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
+    targetPage.drawText(name, { x: 58, y: voucher4_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+    targetPage.drawText(ssn, { x: 338, y: voucher4_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+    targetPage.drawText(address, { x: 58, y: voucher4_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
     
-    // Voucher 2 (Second voucher from top)
-    const voucher2_y_offset = 370;
-     firstPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher2_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
-     firstPage.drawText(name, { x: 58, y: voucher2_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-     firstPage.drawText(ssn, { x: 338, y: voucher2_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
-     firstPage.drawText(address, { x: 58, y: voucher2_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
+    // Voucher 3 (Middle voucher on page 10)
+    const voucher3_y_offset = 370;
+     targetPage.drawText(`$${estimatedTax}`, { x: 490, y: voucher3_y_offset + 128, size: fontSize, font, color: rgb(0, 0, 0) });
+     targetPage.drawText(name, { x: 58, y: voucher3_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+     targetPage.drawText(ssn, { x: 338, y: voucher3_y_offset + 68, size: fontSize, font, color: rgb(0, 0, 0) });
+     targetPage.drawText(address, { x: 58, y: voucher3_y_offset + 32, size: fontSize, font, color: rgb(0, 0, 0) });
+
+    // Note: The original code was filling Vouchers 1 & 2. 
+    // This code now fills Vouchers 3 & 4 which are on a different page.
+    // If you need to fill all 4, you would need to also draw on page 9.
 
     const pdfBytes = await pdfDoc.save();
 
