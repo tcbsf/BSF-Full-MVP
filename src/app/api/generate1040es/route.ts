@@ -1,3 +1,4 @@
+
 import { NextRequest } from 'next/server';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import path from 'path';
@@ -21,11 +22,18 @@ export async function GET(req: NextRequest) {
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontSize = 10;
 
-    // These coordinates may need adjustment depending on your PDF
-    firstPage.drawText(name, { x: 75, y: 650, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(ssn, { x: 400, y: 650, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(address, { x: 75, y: 630, size: fontSize, font, color: rgb(0, 0, 0) });
-    firstPage.drawText(`$${estimatedTax}`, { x: 400, y: 600, size: fontSize, font, color: rgb(0, 0, 0) });
+    // Adjusted coordinates for the IRS Form 1040-ES (2024 version)
+    // Voucher 1
+    firstPage.drawText(`$${estimatedTax}`, { x: 495, y: 708, size: fontSize, font, color: rgb(0, 0, 0) });
+    firstPage.drawText(name, { x: 60, y: 648, size: fontSize, font, color: rgb(0, 0, 0) });
+    firstPage.drawText(ssn, { x: 340, y: 648, size: fontSize, font, color: rgb(0, 0, 0) });
+    firstPage.drawText(address, { x: 60, y: 612, size: fontSize, font, color: rgb(0, 0, 0) });
+    
+    // You could repeat this for the other vouchers on the page if needed,
+    // adjusting the Y coordinates accordingly. For example, Voucher 2:
+    // firstPage.drawText(`$${estimatedTax}`, { x: 495, y: 498, size: fontSize, font, color: rgb(0, 0, 0) });
+    // firstPage.drawText(name, { x: 60, y: 438, size: fontSize, font, color: rgb(0, 0, 0) });
+    // ...and so on.
 
     const pdfBytes = await pdfDoc.save();
 
