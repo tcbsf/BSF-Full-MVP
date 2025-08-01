@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Suspense } from 'react';
@@ -15,9 +16,19 @@ function DashboardContent() {
   const effectiveRate = parseFloat(searchParams.get('effectiveRate') || '0');
   const monthlyPayment = parseFloat(searchParams.get('monthlyPayment') || '0');
   const name = searchParams.get('name') || 'Athlete';
+  const ssn = searchParams.get('ssn') || '';
+  const address = searchParams.get('address') || '';
+  const estimatedTax = (federalTax + stateTax).toFixed(2);
   const nilCompensation = (federalTax + stateTax) / (effectiveRate / 100) || 0;
 
   const hasTaxData = federalTax > 0 || stateTax > 0;
+
+  const userData = {
+      name,
+      ssn,
+      address,
+      estimatedTax,
+  }
 
   return (
     <div className="container py-12">
@@ -41,12 +52,12 @@ function DashboardContent() {
             <PaymentPlan monthlyPayment={monthlyPayment} />
             </div>
             <div className="lg:col-span-3">
-            <Documents />
+            <Documents user={userData}/>
             </div>
         </div>
       ) : (
         <div className="lg:col-span-3">
-          <Documents />
+          <Documents user={userData}/>
         </div>
       )}
     </div>

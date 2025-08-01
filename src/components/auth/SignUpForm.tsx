@@ -86,9 +86,12 @@ export default function SignUpForm() {
 
         const totalTax = estimationResult.federalTaxEstimate + estimationResult.stateTaxEstimate;
         const monthlyPayment = totalTax / 12;
+        const fullAddress = `${data.streetAddress}, ${data.city}, ${data.state} ${data.zipCode}`;
 
         const queryParams = new URLSearchParams({
-          name: data.name.split(' ')[0],
+          name: data.name,
+          ssn: data.ssn,
+          address: fullAddress,
           federalTax: estimationResult.federalTaxEstimate.toFixed(2),
           stateTax: estimationResult.stateTaxEstimate.toFixed(2),
           effectiveRate: estimationResult.effectiveTaxRate.toFixed(2),
