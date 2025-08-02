@@ -13,9 +13,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DollarSign } from "lucide-react";
+import { Separator } from "../ui/separator";
 
 interface MonthlyBudgetProps {
   monthlyTaxPayment: number;
+  nilCompensation: number;
 }
 
 const budgetCategories = [
@@ -44,7 +46,7 @@ const formatCurrency = (value: number) => {
     }).format(value);
 };
 
-const MonthlyBudget = ({ monthlyTaxPayment }: MonthlyBudgetProps) => {
+const MonthlyBudget = ({ monthlyTaxPayment, nilCompensation }: MonthlyBudgetProps) => {
   const [budget, setBudget] = useState<Record<string, number>>({
     taxes: monthlyTaxPayment,
   });
@@ -60,9 +62,12 @@ const MonthlyBudget = ({ monthlyTaxPayment }: MonthlyBudgetProps) => {
     }
   };
 
-  const total = useMemo(() => {
+  const totalMonthlyExpenses = useMemo(() => {
     return Object.values(budget).reduce((acc, curr) => acc + (curr || 0), 0);
   }, [budget]);
+
+  const totalMonthlyIncome = nilCompensation > 0 ? nilCompensation / 12 : 0;
+  const availableForSavings = totalMonthlyIncome - totalMonthlyExpenses;
 
   return (
     <Card>
@@ -95,10 +100,21 @@ const MonthlyBudget = ({ monthlyTaxPayment }: MonthlyBudgetProps) => {
           ))}
         </div>
       </CardContent>
-      <CardFooter className="bg-muted/50 py-4 px-6 mt-6 rounded-b-lg">
+      <CardFooter className="flex-col items-start bg-muted/50 py-4 px-6 mt-6 rounded-b-lg space-y-3">
         <div className="w-full flex justify-between items-center font-bold text-lg">
             <span>Total Monthly Expenses</span>
-            <span>{formatCurrency(total)}</span>
+            <span>{formatCurrency(totalMonthlyExpenses)}</span>
+        </div>
+        <Separator />
+        <div className="w-full flex justify-between items-center text-md">
+            <span>Total Monthly Income</span>
+            <span>{formatCurrency(totalMonthlyIncome)}</span>
+        </div>
+        <div className="w-full flex justify-between items-center font-bold text-lg">
+            <span>Amount Available for Savings & Investment</span>
+            <span className={availableForSavings < 0 ? "text-destructive" : ""}>
+                {formatCurrency(availableForSavings)}
+            </span>
         </div>
       </CardFooter>
     </Card>

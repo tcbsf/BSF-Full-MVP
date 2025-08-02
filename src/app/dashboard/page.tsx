@@ -55,7 +55,7 @@ function DashboardContent() {
             <PaymentPlan monthlyPayment={monthlyPayment} />
             </div>
             <div className="lg:col-span-3">
-              <MonthlyBudget monthlyTaxPayment={monthlyPayment} />
+              <MonthlyBudget monthlyTaxPayment={monthlyPayment} nilCompensation={nilCompensation} />
             </div>
             <div className="lg:col-span-3">
             <Documents user={userData}/>
