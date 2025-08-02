@@ -15,8 +15,8 @@ function DashboardContent() {
   const federalTax = parseFloat(searchParams.get('federalTax') || '0');
   const stateTax = parseFloat(searchParams.get('stateTax') || '0');
   const effectiveRate = parseFloat(searchParams.get('effectiveRate') || '0');
-  const monthlyPayment = parseFloat(search_params.get('monthlyPayment') || '0');
-  const nilCompensation = parseFloat(search_params.get('nilCompensation') || '0');
+  const monthlyPayment = parseFloat(searchParams.get('monthlyPayment') || '0');
+  const nilCompensation = parseFloat(searchParams.get('nilCompensation') || '0');
   const fullName = searchParams.get('name') || 'Athlete';
   const name = fullName.split(' ')[0];
   const ssn = searchParams.get('ssn') || '';
