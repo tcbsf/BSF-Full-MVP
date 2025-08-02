@@ -50,8 +50,8 @@ const formatCurrency = (value: number) => {
 
 const MonthlyBudget = ({ monthlyFederalTax, monthlyStateTax, nilCompensation }: MonthlyBudgetProps) => {
   const [budget, setBudget] = useState<Record<string, number>>({
-    federalTaxes: monthlyFederalTax,
-    stateTaxes: monthlyStateTax,
+    federalTaxes: parseFloat(monthlyFederalTax.toFixed(2)),
+    stateTaxes: parseFloat(monthlyStateTax.toFixed(2)),
   });
 
   const handleBudgetChange = (e: ChangeEvent<HTMLInputElement>, categoryId: string) => {
