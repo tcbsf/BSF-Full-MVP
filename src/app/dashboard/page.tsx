@@ -17,7 +17,6 @@ function DashboardContent() {
   const effectiveRate = parseFloat(searchParams.get('effectiveRate') || '0');
   const monthlyFederalPayment = federalTax / 12;
   const monthlyStatePayment = stateTax / 12;
-  const totalMonthlyTaxPayment = monthlyFederalPayment + monthlyStatePayment;
   const nilCompensation = parseFloat(searchParams.get('nilCompensation') || '0');
   const fullName = searchParams.get('name') || 'Athlete';
   const name = fullName.split(' ')[0];
@@ -60,7 +59,11 @@ function DashboardContent() {
             />
             </div>
             <div className="lg:col-span-3">
-              <MonthlyBudget monthlyTaxPayment={totalMonthlyTaxPayment} nilCompensation={nilCompensation} />
+              <MonthlyBudget 
+                monthlyFederalTax={monthlyFederalPayment} 
+                monthlyStateTax={monthlyStatePayment}
+                nilCompensation={nilCompensation} 
+              />
             </div>
             <div className="lg:col-span-3">
             <Documents user={userData}/>

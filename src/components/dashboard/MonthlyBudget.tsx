@@ -16,7 +16,8 @@ import { DollarSign } from "lucide-react";
 import { Separator } from "../ui/separator";
 
 interface MonthlyBudgetProps {
-  monthlyTaxPayment: number;
+  monthlyFederalTax: number;
+  monthlyStateTax: number;
   nilCompensation: number;
 }
 
@@ -34,7 +35,8 @@ const budgetCategories = [
   { id: "entertainment", label: "Entertainment" },
   { id: "clothing", label: "Shoes & Clothing" },
   { id: "misc", label: "Miscellaneous" },
-  { id: "taxes", label: "Federal & State Taxes" },
+  { id: "federalTaxes", label: "Federal Taxes" },
+  { id: "stateTaxes", label: "State Taxes" },
   { id: "savings", label: "Savings" },
   { id: "ira", label: "IRA" },
 ];
@@ -46,9 +48,10 @@ const formatCurrency = (value: number) => {
     }).format(value);
 };
 
-const MonthlyBudget = ({ monthlyTaxPayment, nilCompensation }: MonthlyBudgetProps) => {
+const MonthlyBudget = ({ monthlyFederalTax, monthlyStateTax, nilCompensation }: MonthlyBudgetProps) => {
   const [budget, setBudget] = useState<Record<string, number>>({
-    taxes: monthlyTaxPayment,
+    federalTaxes: monthlyFederalTax,
+    stateTaxes: monthlyStateTax,
   });
 
   const handleBudgetChange = (e: ChangeEvent<HTMLInputElement>, categoryId: string) => {
@@ -93,7 +96,7 @@ const MonthlyBudget = ({ monthlyTaxPayment, nilCompensation }: MonthlyBudgetProp
                   className="pl-8"
                   value={budget[id] || ""}
                   onChange={(e) => handleBudgetChange(e, id)}
-                  disabled={id === "taxes"}
+                  disabled={id === "federalTaxes" || id === "stateTaxes"}
                 />
               </div>
             </div>
