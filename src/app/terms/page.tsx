@@ -4,14 +4,14 @@ export default function TermsPage() {
     <div className="container py-12 md:py-16">
       <div className="mx-auto max-w-3xl prose prose-lg">
         <h1 className="text-3xl font-headline font-bold text-foreground mb-8 text-center">
-          BoxScore Financial Terms &amp; Conditions
+          BoxScore Financial Terms & Conditions
         </h1>
         <div className="space-y-8 text-muted-foreground">
           <p>
             By using the BoxScore Financial, Inc. (“Company,” “we,” “us,” or “our”) services, you agree to these Terms & Conditions. Please read them carefully.
           </p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">1. No Tax Advice</h2>
-          
+          <p>The Company does not provide tax advice. The information provided through our services is for informational purposes only and is not intended to be a substitute for professional tax advice. You should consult with a qualified tax professional for advice regarding your individual situation.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">2. Purpose of Services</h2>
           
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">3. User Responsibilities</h2>
