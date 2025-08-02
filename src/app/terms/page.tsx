@@ -13,7 +13,7 @@ export default function TermsPage() {
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">1. No Tax Advice</h2>
           <p>The Company does not provide tax advice. The information provided through our services is for informational purposes only and is not intended to be a substitute for professional tax advice. You should consult with a qualified tax professional for advice regarding your individual situation.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">2. Purpose of Services</h2>
-          
+          <p>The purpose of the Company’s services is to provide you with an estimate of your potential tax liability based on the information you provide. These estimates are for planning purposes only and are not a substitute for professional tax advice or filing.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">3. User Responsibilities</h2>
           
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">4. Authorization</h2>
