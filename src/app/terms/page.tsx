@@ -15,7 +15,7 @@ export default function TermsPage() {
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">2. Purpose of Services</h2>
           <p>The purpose of the Company’s services is to provide you with an estimate of your potential tax liability based on the information you provide. These estimates are for planning purposes only and are not a substitute for professional tax advice or filing.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">3. User Responsibilities</h2>
-          
+          <p>You are responsible for the accuracy of the information you provide to the Company. The Company is not responsible for any errors or omissions in the information you provide.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">4. Authorization</h2>
           
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">5. No Liability</h2>
