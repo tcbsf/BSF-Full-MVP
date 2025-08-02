@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -35,7 +36,7 @@ const PaymentPlan = ({ monthlyPayment }: PaymentPlanProps) => {
   return (
     <Card className="h-full flex flex-col justify-between bg-primary text-primary-foreground">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Monthly Savings Plan</CardTitle>
+        <CardTitle className="font-headline text-2xl">Monthly Tax Savings Plan</CardTitle>
         <CardDescription className="font-body text-primary-foreground/80">
           Stay on track for your quarterly tax payments.
         </CardDescription>
