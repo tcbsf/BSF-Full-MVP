@@ -7,6 +7,7 @@ import { useState, useTransition } from "react";
 import { DollarSign, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createUserWithEmailAndPassword } from "firebase/auth";
+import Link from "next/link";
 
 import { SignUpSchema, type SignUpInput } from "@/lib/schemas";
 import { getTaxEstimation } from "@/lib/actions";
@@ -32,10 +33,12 @@ import {
 } from "@/components/ui/select";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "../ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "../ui/label";
 
-function SubmitButton({ isPending }: { isPending: boolean }) {
+function SubmitButton({ isPending, disabled }: { isPending: boolean, disabled?: boolean }) {
   return (
-    <Button type="submit" disabled={isPending} size="lg">
+    <Button type="submit" disabled={isPending || disabled} size="lg">
       {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       Calculate, Register & Continue
     </Button>
@@ -64,8 +67,11 @@ export default function SignUpForm() {
       phone: "",
       password: "",
       confirmPassword: "",
+      agreeToTerms: false,
     },
   });
+
+  const watchAgreeToTerms = form.watch("agreeToTerms");
 
   const processForm = async (data: SignUpInput) => {
     setError(null);
@@ -356,8 +362,32 @@ export default function SignUpForm() {
           </Alert>
         )}
         
+        <FormField
+          control={form.control}
+          name="agreeToTerms"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <Label htmlFor="terms" className="font-normal">
+                  I agree to the{" "}
+                  <Link href="/terms" className="underline text-primary hover:text-primary/80">
+                    Terms & Conditions
+                  </Link>
+                </Label>
+                <FormMessage />
+              </div>
+            </FormItem>
+          )}
+        />
+
         <div className="flex justify-center pt-2">
-          <SubmitButton isPending={isPending} />
+          <SubmitButton isPending={isPending} disabled={!watchAgreeToTerms} />
         </div>
       </form>
     </Form>

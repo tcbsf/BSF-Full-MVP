@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 export const SignUpSchema = z.object({
@@ -18,6 +19,9 @@ export const SignUpSchema = z.object({
   phone: z.string().regex(/^\(?(\d{3})\)?[- ]?(\d{3})[- ]?(\d{4})$/, { message: "Please enter a valid phone number." }),
   password: z.string().min(8, { message: "Password must be at least 8 characters long." }),
   confirmPassword: z.string(),
+  agreeToTerms: z.boolean().refine(val => val === true, {
+    message: "You must agree to the Terms & Conditions to continue.",
+  }),
 }).refine(data => data.password === data.confirmPassword, {
   message: "Passwords do not match.",
   path: ["confirmPassword"],
