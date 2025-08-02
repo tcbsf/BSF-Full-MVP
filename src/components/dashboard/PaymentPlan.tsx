@@ -20,10 +20,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "../ui/button";
-import { CalendarCheck } from "lucide-react";
+import { Separator } from "../ui/separator";
 
 interface PaymentPlanProps {
-  monthlyPayment: number;
+  monthlyFederalPayment: number;
+  monthlyStatePayment: number;
 }
 
 const formatCurrency = (value: number) =>
@@ -32,7 +33,7 @@ const formatCurrency = (value: number) =>
     currency: "USD",
   }).format(value);
 
-const PaymentPlan = ({ monthlyPayment }: PaymentPlanProps) => {
+const PaymentPlan = ({ monthlyFederalPayment, monthlyStatePayment }: PaymentPlanProps) => {
   return (
     <Card className="h-full flex flex-col justify-between bg-primary text-primary-foreground">
       <CardHeader>
@@ -41,14 +42,20 @@ const PaymentPlan = ({ monthlyPayment }: PaymentPlanProps) => {
           Stay on track for your quarterly tax payments.
         </CardDescription>
       </CardHeader>
-      <CardContent className="text-center">
-        <div className="flex justify-center items-center mb-4">
-          <CalendarCheck className="w-16 h-16 text-accent" />
+      <CardContent className="flex flex-col gap-4 text-center">
+        <div>
+            <p className="text-md text-primary-foreground/80">Monthly Federal Tax Savings</p>
+            <p className="text-4xl font-bold tracking-tight">
+            {formatCurrency(monthlyFederalPayment)}
+            </p>
         </div>
-        <p className="text-lg text-primary-foreground/80">Recommended Monthly Tax Savings</p>
-        <p className="text-5xl font-bold tracking-tight">
-          {formatCurrency(monthlyPayment)}
-        </p>
+        <Separator className="bg-primary-foreground/20" />
+         <div>
+            <p className="text-md text-primary-foreground/80">Monthly State Tax Savings</p>
+            <p className="text-4xl font-bold tracking-tight">
+            {formatCurrency(monthlyStatePayment)}
+            </p>
+        </div>
       </CardContent>
       <CardFooter>
         <AlertDialog>

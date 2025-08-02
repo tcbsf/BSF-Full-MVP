@@ -15,7 +15,9 @@ function DashboardContent() {
   const federalTax = parseFloat(searchParams.get('federalTax') || '0');
   const stateTax = parseFloat(searchParams.get('stateTax') || '0');
   const effectiveRate = parseFloat(searchParams.get('effectiveRate') || '0');
-  const monthlyPayment = parseFloat(searchParams.get('monthlyPayment') || '0');
+  const monthlyFederalPayment = federalTax / 12;
+  const monthlyStatePayment = stateTax / 12;
+  const totalMonthlyTaxPayment = monthlyFederalPayment + monthlyStatePayment;
   const nilCompensation = parseFloat(searchParams.get('nilCompensation') || '0');
   const fullName = searchParams.get('name') || 'Athlete';
   const name = fullName.split(' ')[0];
@@ -52,10 +54,13 @@ function DashboardContent() {
             />
             </div>
             <div className="lg:col-span-1">
-            <PaymentPlan monthlyPayment={monthlyPayment} />
+            <PaymentPlan 
+                monthlyFederalPayment={monthlyFederalPayment}
+                monthlyStatePayment={monthlyStatePayment} 
+            />
             </div>
             <div className="lg:col-span-3">
-              <MonthlyBudget monthlyTaxPayment={monthlyPayment} nilCompensation={nilCompensation} />
+              <MonthlyBudget monthlyTaxPayment={totalMonthlyTaxPayment} nilCompensation={nilCompensation} />
             </div>
             <div className="lg:col-span-3">
             <Documents user={userData}/>
