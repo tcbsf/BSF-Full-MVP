@@ -8,7 +8,7 @@ export default function TermsPage() {
         </h1>
         <div className="space-y-8 text-muted-foreground">
           <p>
-            By using the BoxScore Financial, LLC. (“BoxScore Financial,” “Company,” “we,” “us,” or “our”) services, you agree to these Terms & Conditions. Please read them carefully.
+            By using the BoxScore Financial, LLC, (“BoxScore Financial,” “Company,” “we,” “us,” or “our”) services, you agree to these Terms & Conditions. Please read them carefully.
           </p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">1. No Tax Advice</h2>
           <p>The Company does not provide tax advice. The information provided through our services is for informational purposes only and is not intended to be a substitute for professional tax advice. You should consult with a qualified tax professional for advice regarding your individual situation.</p>
