@@ -101,8 +101,11 @@ export default function LoginForm() {
           </Alert>
         )}
         
-        <div className="flex flex-col items-center gap-4 pt-2">
+        <div className="flex flex-col items-center gap-2 pt-2">
           <SubmitButton isPending={isPending} />
+           <Button variant="link" size="sm" asChild className="p-0 h-auto">
+             <Link href="/forgot-password">Forgot Password?</Link>
+          </Button>
           <Button variant="link" asChild>
              <Link href="/register">Don't have an account? Sign Up</Link>
           </Button>
