@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import TaxSummary from '@/components/dashboard/TaxSummary';
 import PaymentPlan from '@/components/dashboard/PaymentPlan';
 import Documents from '@/components/dashboard/Documents';
+import MonthlyBudget from '@/components/dashboard/MonthlyBudget';
 import { Skeleton } from '@/components/ui/skeleton';
 
 function DashboardContent() {
@@ -51,6 +52,9 @@ function DashboardContent() {
             </div>
             <div className="lg:col-span-1">
             <PaymentPlan monthlyPayment={monthlyPayment} />
+            </div>
+            <div className="lg:col-span-3">
+              <MonthlyBudget monthlyTaxPayment={monthlyPayment} />
             </div>
             <div className="lg:col-span-3">
             <Documents user={userData}/>
