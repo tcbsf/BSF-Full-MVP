@@ -17,7 +17,7 @@ export default function TermsPage() {
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">3. User Responsibilities</h2>
           <p>You are responsible for the accuracy of the information you provide to the Company. The Company is not responsible for any errors or omissions in the information you provide.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">4. Authorization</h2>
-          
+          <p>By using our services, you authorize the Company to use the information you provide to estimate your potential tax liability. You also authorize the Company to partner with financial institutions to hold and manage your funds as part of the tax savings plan.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">5. No Liability</h2>
           
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">6. Agreement</h2>
