@@ -21,7 +21,7 @@ export default function TermsPage() {
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">5. No Liability</h2>
           <p>The Company is not liable for any damages or losses arising from your use of our services. This includes, but is not limited to, any errors or omissions in the information you provide, any reliance on the estimates provided, or any failure to pay your taxes on time.</p>
           <h2 className="text-2xl font-headline font-bold text-foreground mt-8">6. Agreement</h2>
-          
+          <p>By checking the “I agree to the Terms & Conditions” box on the registration page, you are agreeing to all of the terms and conditions outlined above.</p>
         </div>
       </div>
     </div>
