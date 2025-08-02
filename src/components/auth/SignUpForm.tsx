@@ -102,6 +102,7 @@ export default function SignUpForm() {
           stateTax: estimationResult.stateTaxEstimate.toFixed(2),
           effectiveRate: estimationResult.effectiveTaxRate.toFixed(2),
           monthlyPayment: monthlyPayment.toFixed(2),
+          nilCompensation: data.nilCompensation.toString(),
         });
 
         router.push(`/dashboard?${queryParams.toString()}`);

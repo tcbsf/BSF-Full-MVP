@@ -16,12 +16,13 @@ function DashboardContent() {
   const stateTax = parseFloat(searchParams.get('stateTax') || '0');
   const effectiveRate = parseFloat(searchParams.get('effectiveRate') || '0');
   const monthlyPayment = parseFloat(searchParams.get('monthlyPayment') || '0');
+  const nilCompensation = parseFloat(searchParams.get('nilCompensation') || '0');
   const fullName = searchParams.get('name') || 'Athlete';
   const name = fullName.split(' ')[0];
   const ssn = searchParams.get('ssn') || '';
   const address = searchParams.get('address') || '';
   const estimatedTax = (federalTax + stateTax).toFixed(2);
-  const nilCompensation = (federalTax + stateTax) / (effectiveRate / 100) || 0;
+  
 
   const hasTaxData = federalTax > 0 || stateTax > 0;
 
