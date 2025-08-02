@@ -376,7 +376,7 @@ export default function SignUpForm() {
               <div className="space-y-1 leading-none">
                 <Label htmlFor="terms" className="font-normal">
                   I agree to the{" "}
-                  <Link href="/terms" className="underline text-primary hover:text-primary/80">
+                  <Link href="/terms" target="_blank" rel="noopener noreferrer" className="underline text-primary hover:text-primary/80">
                     Terms & Conditions
                   </Link>
                 </Label>
