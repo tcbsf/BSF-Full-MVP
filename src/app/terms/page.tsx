@@ -8,8 +8,20 @@ export default function TermsPage() {
         </h1>
         <div className="space-y-8 text-muted-foreground">
           <p>
-            Please provide the content for each section, and I will add it here.
+            By using the BoxScore Financial, Inc. (“Company,” “we,” “us,” or “our”) services, you agree to these Terms & Conditions. Please read them carefully.
           </p>
+          <h2 className="text-2xl font-headline font-bold text-foreground mt-8">1. No Tax Advice</h2>
+          
+          <h2 className="text-2xl font-headline font-bold text-foreground mt-8">2. Purpose of Services</h2>
+          
+          <h2 className="text-2xl font-headline font-bold text-foreground mt-8">3. User Responsibilities</h2>
+          
+          <h2 className="text-2xl font-headline font-bold text-foreground mt-8">4. Authorization</h2>
+          
+          <h2 className="text-2xl font-headline font-bold text-foreground mt-8">5. No Liability</h2>
+          
+          <h2 className="text-2xl font-headline font-bold text-foreground mt-8">6. Agreement</h2>
+          
         </div>
       </div>
     </div>
