@@ -45,7 +45,7 @@ const PaymentPlan = ({ monthlyPayment }: PaymentPlanProps) => {
         <div className="flex justify-center items-center mb-4">
           <CalendarCheck className="w-16 h-16 text-accent" />
         </div>
-        <p className="text-lg text-primary-foreground/80">Recommended Monthly Savings</p>
+        <p className="text-lg text-primary-foreground/80">Recommended Monthly Tax Savings</p>
         <p className="text-5xl font-bold tracking-tight">
           {formatCurrency(monthlyPayment)}
         </p>
