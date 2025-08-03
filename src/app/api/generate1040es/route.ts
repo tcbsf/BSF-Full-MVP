@@ -1,66 +1,81 @@
 
-import { NextRequest } from 'next/server';
-import puppeteer from 'puppeteer';
+import { NextRequest, NextResponse } from 'next/server';
+import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-
-  const name = searchParams.get('name') || '';
-  const address = searchParams.get('address') || '';
-  const ssn = searchParams.get('ssn') || '';
-  const estimatedTax = searchParams.get('estimatedTax') || '';
-
-  const html = `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset="UTF-8">
-      <title>1040-ES Payment Coupon</title>
-      <style>
-        body { font-family: sans-serif; padding: 2rem; }
-        .coupon { border: 2px dashed #000; padding: 1.5rem; max-width: 600px; margin: auto; }
-        h1 { text-align: center; font-size: 1.5rem; }
-        p { margin: 0.5rem 0; }
-      </style>
-    </head>
-    <body>
-      <div class="coupon">
-        <h1>2025 Estimated Tax Payment Voucher – Quarter 3</h1>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Address:</strong> ${address}</p>
-        <p><strong>SSN:</strong> ${ssn}</p>
-        <p><strong>Estimated Tax Payment:</strong> $${estimatedTax}</p>
-        <p><strong>Mail to:</strong> United States Treasury with completed IRS Form 1040-ES Voucher</p>
-      </div>
-    </body>
-    </html>
-  `;
-
   try {
-    const browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    const { searchParams } = new URL(req.url);
+
+    const name = searchParams.get('name') || 'N/A';
+    const address = searchParams.get('address') || 'N/A';
+    const ssn = searchParams.get('ssn') || 'N/A';
+    const estimatedTax = searchParams.get('estimatedTax') || '0.00';
+
+    const pdfDoc = await PDFDocument.create();
+    const page = pdfDoc.addPage([612, 300]); // Page size
+    const { width, height } = page.getSize();
+
+    const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+    const fontSize = 12;
+    const titleSize = 18;
+    const x = 50;
+    let y = height - 50;
+
+    page.drawText('2025 Estimated Tax Payment Voucher – Quarter 3', {
+      x,
+      y,
+      font: boldFont,
+      size: titleSize,
+      color: rgb(0, 0, 0),
     });
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle0' });
-    const pdfBuffer = await page.pdf({
-      format: 'A4',
-      printBackground: true,
+    y -= 40;
+
+    page.drawText(`Name: ${name}`, { x, y, font, size: fontSize });
+    y -= 20;
+    page.drawText(`Address: ${address}`, { x, y, font, size: fontSize });
+    y -= 20;
+    page.drawText(`SSN: ${ssn}`, { x, y, font, size: fontSize });
+    y -= 40;
+
+    page.drawText('Amount of Payment:', {
+        x,
+        y,
+        font: boldFont,
+        size: fontSize,
+    });
+    y -= 25;
+    page.drawText(`$${estimatedTax}`, {
+        x: x + 5,
+        y,
+        font: boldFont,
+        size: 16,
+        color: rgb(0.16, 0.68, 0.88), // primary color
+    });
+    y -= 40;
+
+    page.drawText('Mail to: United States Treasury with completed IRS Form 1040-ES Voucher', {
+        x,
+        y,
+        font,
+        size: 10
     });
 
-    await browser.close();
+    const pdfBytes = await pdfDoc.save();
 
-    return new Response(pdfBuffer, {
+    return new Response(pdfBytes, {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="1040-es-quarter-3.pdf"`,
+        'Content-Disposition': `attachment; filename="1040-es-q3-voucher.pdf"`,
       },
     });
+
   } catch (error: any) {
-    console.error('Puppeteer error:', error);
-    return new Response(
-      `Failed to generate PDF. Error: ${error.message}`, 
+    console.error('PDF Generation Error:', error);
+    return new NextResponse(
+      `Failed to generate PDF. Error: ${error.message}`,
       { status: 500 }
     );
   }
