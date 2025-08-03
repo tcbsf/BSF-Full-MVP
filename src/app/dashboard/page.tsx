@@ -22,7 +22,7 @@ function DashboardContent() {
   const name = fullName.split(' ')[0];
   const ssn = searchParams.get('ssn') || '';
   const address = searchParams.get('address') || '';
-  const estimatedTax = (federalTax + stateTax).toFixed(2);
+  const estimatedTax = (federalTax / 4).toFixed(2);
   
 
   const hasTaxData = federalTax > 0 || stateTax > 0;

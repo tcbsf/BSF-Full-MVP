@@ -78,7 +78,7 @@ const Documents = ({ user }: DocumentsProps) => {
         name: user.name,
         ssn: user.ssn,
         address: user.address,
-        estimatedTax: user.estimatedTax
+        estimatedTax: user.estimatedTax,
       });
       
       const response = await fetch(`/api/generate1040es?${params.toString()}`);
