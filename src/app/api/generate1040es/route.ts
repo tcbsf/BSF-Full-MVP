@@ -38,11 +38,11 @@ export async function GET(req: NextRequest) {
 
   try {
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true, // Use true instead of 'new' for better compatibility
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
     const page = await browser.newPage();
-    await page.setContent(html);
+    await page.setContent(html, { waitUntil: 'networkidle0' });
     const pdfBuffer = await page.pdf({
       format: 'A4',
       printBackground: true,
