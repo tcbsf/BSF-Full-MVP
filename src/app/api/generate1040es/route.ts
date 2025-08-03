@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const browser = await puppeteer.launch({
-      headless: true, // Use true instead of 'new' for better compatibility
+      headless: true,
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
     const page = await browser.newPage();
@@ -57,8 +57,11 @@ export async function GET(req: NextRequest) {
         'Content-Disposition': `attachment; filename="1040-es-quarter-3.pdf"`,
       },
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Puppeteer error:', error);
-    return new Response('Failed to generate PDF', { status: 500 });
+    return new Response(
+      `Failed to generate PDF. Error: ${error.message}`, 
+      { status: 500 }
+    );
   }
 }
