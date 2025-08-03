@@ -8,6 +8,9 @@ import PaymentPlan from '@/components/dashboard/PaymentPlan';
 import Documents from '@/components/dashboard/Documents';
 import MonthlyBudget from '@/components/dashboard/MonthlyBudget';
 import { Skeleton } from '@/components/ui/skeleton';
+import { usStates } from '@/lib/constants';
+
+const noTaxStates = ["AK", "FL", "NV", "NH", "SD", "TN", "TX", "WA", "WY"];
 
 function DashboardContent() {
   const searchParams = useSearchParams();
@@ -24,7 +27,9 @@ function DashboardContent() {
   const address = searchParams.get('address') || '';
   const estimatedTax = (federalTax / 4).toFixed(2);
   
-
+  const stateAbbreviation = usStates.find(s => address.includes(s.label))?.value;
+  const isNoTaxState = stateAbbreviation ? noTaxStates.includes(stateAbbreviation) : false;
+  
   const hasTaxData = federalTax > 0 || stateTax > 0;
 
   const userData = {
@@ -50,6 +55,7 @@ function DashboardContent() {
                 stateTax={stateTax}
                 effectiveRate={effectiveRate}
                 nilCompensation={nilCompensation}
+                isNoTaxState={isNoTaxState}
             />
             </div>
             <div className="lg:col-span-1">

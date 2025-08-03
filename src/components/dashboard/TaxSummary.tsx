@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -21,6 +22,7 @@ interface TaxSummaryProps {
   stateTax: number;
   effectiveRate: number;
   nilCompensation: number;
+  isNoTaxState: boolean;
 }
 
 const formatCurrency = (value: number) =>
@@ -29,12 +31,16 @@ const formatCurrency = (value: number) =>
     currency: "USD",
   }).format(value);
 
-const TaxSummary = ({ federalTax, stateTax, effectiveRate, nilCompensation }: TaxSummaryProps) => {
+const TaxSummary = ({ federalTax, stateTax, effectiveRate, nilCompensation, isNoTaxState }: TaxSummaryProps) => {
   const totalTax = federalTax + stateTax;
   const chartData = [
     { name: "Federal Tax", value: federalTax, fill: "hsl(var(--chart-1))" },
-    { name: "State Tax", value: stateTax, fill: "hsl(var(--chart-2))" },
   ];
+
+  if (!isNoTaxState) {
+    chartData.push({ name: "State Tax", value: stateTax, fill: "hsl(var(--chart-2))" });
+  }
+
 
   const chartConfig = {
     federal: {
@@ -87,7 +93,7 @@ const TaxSummary = ({ federalTax, stateTax, effectiveRate, nilCompensation }: Ta
                 </div>
                 <div>
                     <p className="text-sm text-muted-foreground">State Tax</p>
-                    <p className="text-xl font-bold">{formatCurrency(stateTax)}</p>
+                    <p className="text-xl font-bold">{isNoTaxState ? 'N/A' : formatCurrency(stateTax)}</p>
                 </div>
             </div>
             <div className="flex items-start gap-4 p-4 rounded-lg bg-secondary">
